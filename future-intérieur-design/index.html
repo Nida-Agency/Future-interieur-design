@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Futur Intérieur Design — Conseil en teintes & peintures premium</title>
+  <meta name="description" content="Futur Intérieur Design — Expert en conseil couleur, revente de peintures premium et design d'intérieur en Suisse romande.">
+  <meta name="keywords" content="conseil couleur, teintes, peintures premium, design intérieur, paint store, Switzerland, Lausanne, Genève">
+  <meta name="author" content="Futur Intérieur Design">
+  <meta name="theme-color" content="#FAFAF8">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://futur-interieur.ch/">
+  <meta property="og:title" content="Futur Intérieur Design — Conseil en teintes & peintures premium">
+  <meta property="og:description" content="Expert en conseil couleur, revente de peintures premium et design d'intérieur en Suisse romande.">
+  <meta property="og:image" content="images/inspi-minimaliste.jpeg">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://futur-interieur.ch/">
+  <meta property="twitter:title" content="Futur Intérieur Design — Conseil en teintes & peintures premium">
+  <meta property="twitter:description" content="Expert en conseil couleur, revente de peintures premium et design d'intérieur en Suisse romande.">
+  <meta property="twitter:image" content="images/inspi-minimaliste.jpeg">
+
+  <!-- Favicon (SVG, généré en base64 pour monofichier) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30'><text y='24' font-family='serif' font-size='28' fill='%23C9A96E' letter-spacing='2'>FD</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blanc: #FAFAF8;
+      --beige: #F0EBE3;
+      --taupe: #C4B5A5;
+      --brun: #2C1F14;
+      --or: #C9A96E;
+      --or-light: #E2C98F;
+      --texte: #2C1F14;
+      --texte-muted: #6B5A4E;
+      --nav-height: 80px;
+      --font-titre: 'Cormorant Garamond', Georgia, serif;
+      --font-corps: 'DM Sans', system-ui, sans-serif;
+      --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-corps);
+      background-color: var(--blanc);
+      color: var(--texte);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* =============================================
+       CURSEUR PERSONNALISÉ
+    ============================================= */
+    .cursor {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: var(--or);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+      mix-blend-mode: multiply;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--or);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.12s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+      opacity: 0.6;
+    }
+
+    .cursor.expanded {
+      width: 20px;
+      height: 20px;
+    }
+
+    .cursor-ring.expanded {
+      width: 56px;
+      height: 56px;
+      opacity: 0.3;
+    }
+
+    /* =============================================
+       NAVBAR
+    ============================================= */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+      transition: background var(--transition), box-shadow var(--transition), backdrop-filter var(--transition);
+    }
+
+    #navbar.scrolled {
+      background: rgba(250, 250, 248, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(44, 31, 20, 0.08), 0 4px 24px rgba(44, 31, 20, 0.04);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo svg {
+      height: 44px;
+      width: auto;
+      transition: opacity var(--transition);
+    }
+
+    .nav-logo:hover svg {
+      opacity: 0.8;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      margin: 0 auto;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-corps);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brun);
+      position: relative;
+      padding-bottom: 2px;
+      transition: color var(--transition);
+    }
+
+    #navbar:not(.scrolled) .nav-links a {
+      color: rgba(250, 250, 248, 0.9);
+    }
+
+    #navbar:not(.scrolled) .nav-cta {
+      border-color: rgba(201, 169, 110, 0.8) !important;
+      color: rgba(250, 250, 248, 0.95) !important;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--or);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      font-family: var(--font-corps);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brun) !important;
+      border: 1px solid var(--or);
+      padding: 10px 22px;
+      border-radius: 2px;
+      transition: background var(--transition), color var(--transition) !important;
+      cursor: pointer;
+    }
+
+    .nav-cta:hover {
+      background: var(--or);
+      color: var(--blanc) !important;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      margin-left: auto;
+    }
+
+    .nav-burger span {
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--brun);
+      transition: var(--transition);
+    }
+
+    #navbar:not(.scrolled) .nav-burger span {
+      background: var(--blanc);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--brun);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-menu a {
+      font-family: var(--font-titre);
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--blanc);
+      letter-spacing: 0.04em;
+      transition: color 0.3s ease;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--or);
+    }
+
+    .mobile-close {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .mobile-close span {
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--blanc);
+    }
+
+    .mobile-close span:first-child {
+      transform: translateY(0.5px) rotate(45deg);
+    }
+
+    .mobile-close span:last-child {
+      transform: translateY(-0.5px) rotate(-45deg);
+    }
+
+    /* =============================================
+       HERO
+    ============================================= */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('images/hero-bg.jpeg');
+      background-size: cover;
+      background-position: center;
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(44, 31, 20, 0.15) 0%,
+        rgba(44, 31, 20, 0.35) 60%,
+        rgba(44, 31, 20, 0.5) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 0 24px;
+    }
+
+    .hero-logo {
+      margin-bottom: 32px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+
+    .hero-logo svg {
+      height: 100px;
+      width: auto;
+      filter: drop-shadow(0 2px 20px rgba(0,0,0,0.15));
+    }
+
+    .hero-titre {
+      font-family: var(--font-titre);
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--blanc);
+      letter-spacing: 0.02em;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 1s ease 0.6s forwards;
+    }
+
+    .hero-titre em {
+      font-style: italic;
+      color: var(--or-light);
+    }
+
+    .hero-sous-titre {
+      font-family: var(--font-corps);
+      font-size: clamp(15px, 1.8vw, 18px);
+      font-weight: 300;
+      color: rgba(250, 250, 248, 0.85);
+      letter-spacing: 0.06em;
+      line-height: 1.7;
+      margin-bottom: 44px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s ease 0.9s forwards;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s ease 1.1s forwards;
+    }
+
+    .btn-primary {
+      font-family: var(--font-corps);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--or);
+      color: var(--blanc);
+      border: none;
+      padding: 14px 32px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: var(--or-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      font-family: var(--font-corps);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--blanc);
+      border: 1px solid rgba(250, 250, 248, 0.6);
+      padding: 14px 32px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blanc);
+      background: rgba(250, 250, 248, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.5s forwards;
+    }
+
+    .hero-scroll span {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(250, 250, 248, 0.6);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(201, 169, 110, 0.8), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.6); opacity: 0.4; }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =============================================
+       SECTIONS COMMUNES
+    ============================================= */
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-family: var(--font-corps);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 16px;
+    }
+
+    .section-titre {
+      font-family: var(--font-titre);
+      font-size: clamp(38px, 5vw, 62px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--brun);
+      text-align: center;
+      position: relative;
+      display: block;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-titre::after {
+      content: '';
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 80px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--or), transparent);
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .section-titre.animated::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    .section-sous-titre {
+      font-size: 17px;
+      font-weight: 300;
+      color: #5A4A40;
+      line-height: 1.7;
+      max-width: 620px;
+      margin: 24px auto 0;
+      padding: 0 12px;
+      letter-spacing: 0.01em;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* =============================================
+       SECTION TEINTES
+    ============================================= */
+    #teintes {
+      padding: 120px 40px;
+      background: var(--blanc);
+    }
+
+    .teintes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .teinte-card {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+      aspect-ratio: 4/5;
+    }
+
+    .teinte-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 64px rgba(44, 31, 20, 0.18);
+    }
+
+    .teinte-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .teinte-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .teinte-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(44, 31, 20, 0.75) 0%, transparent 50%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+      transition: background var(--transition);
+    }
+
+    .teinte-card:hover .teinte-card-overlay {
+      background: linear-gradient(to top, rgba(44, 31, 20, 0.9) 0%, rgba(44, 31, 20, 0.1) 60%);
+    }
+
+    .teinte-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--or);
+      color: var(--blanc);
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 10px;
+      align-self: flex-start;
+    }
+
+    .teinte-nom {
+      font-family: var(--font-titre);
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--blanc);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .teinte-desc {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(250, 250, 248, 0.8);
+      letter-spacing: 0.04em;
+    }
+
+    .teinte-card-border {
+      position: absolute;
+      inset: 0;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      transition: border-color var(--transition);
+      pointer-events: none;
+    }
+
+    .teinte-card:hover .teinte-card-border {
+      border-color: var(--or);
+    }
+
+    /* =============================================
+       SECTION INSPIRATIONS
+    ============================================= */
+    #inspirations {
+      padding: 120px 40px;
+      background: var(--beige);
+    }
+
+    .inspi-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .inspi-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform var(--transition);
+    }
+
+    .inspi-card:hover {
+      transform: scale(1.01);
+    }
+
+    .inspi-card:first-child {
+      grid-row: 1 / 3;
+      aspect-ratio: 3/4;
+    }
+
+    .inspi-card:not(:first-child) {
+      aspect-ratio: 4/3;
+    }
+
+    .inspi-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .inspi-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .inspi-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(250, 250, 248, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 10px 18px;
+      border-radius: 2px;
+      border-left: 2px solid var(--or);
+    }
+
+    .inspi-label-cat {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 3px;
+    }
+
+    .inspi-label-nom {
+      font-family: var(--font-titre);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--brun);
+    }
+
+    /* =============================================
+       SECTION SERVICES
+    ============================================= */
+    #services {
+      padding: 120px 40px;
+      background: var(--blanc);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--beige);
+      border-radius: 4px;
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: default;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--or);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(44, 31, 20, 0.1);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      color: var(--or);
+      margin-bottom: 24px;
+    }
+
+    .service-titre {
+      font-family: var(--font-titre);
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--brun);
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .service-desc {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--texte-muted);
+      line-height: 1.7;
+    }
+
+    /* =============================================
+       SECTION CHIFFRES
+    ============================================= */
+    #chiffres {
+      padding: 100px 40px;
+      background: var(--brun);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #chiffres::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      left: -80px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(201, 169, 110, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    #chiffres::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      right: -80px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(201, 169, 110, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .chiffres-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 48px;
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .chiffre-item {
+      text-align: center;
+    }
+
+    .chiffre-sep {
+      width: 1px;
+      background: rgba(201, 169, 110, 0.3);
+    }
+
+    .chiffre-number {
+      font-family: var(--font-titre);
+      font-size: clamp(48px, 5vw, 72px);
+      font-weight: 300;
+      color: var(--or);
+      line-height: 1;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .chiffre-label {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(250, 250, 248, 0.7);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* =============================================
+       SECTION À PROPOS
+    ============================================= */
+    #apropos {
+      padding: 120px 40px;
+      background: var(--blanc);
+    }
+
+    .apropos-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .apropos-image {
+      position: relative;
+    }
+
+    .apropos-image img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .apropos-image-frame {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      right: -24px;
+      bottom: -24px;
+      border: 1px solid var(--or);
+      border-radius: 4px;
+      z-index: -1;
+    }
+
+    .apropos-badge {
+      position: absolute;
+      bottom: -20px;
+      right: 32px;
+      background: var(--or);
+      color: var(--blanc);
+      padding: 20px 28px;
+      border-radius: 4px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(201, 169, 110, 0.3);
+    }
+
+    .apropos-badge-num {
+      font-family: var(--font-titre);
+      font-size: 36px;
+      font-weight: 300;
+      display: block;
+      line-height: 1;
+    }
+
+    .apropos-badge-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      opacity: 0.9;
+    }
+
+    .apropos-content .section-titre {
+      text-align: left;
+    }
+
+    .apropos-content .section-titre::after {
+      left: 0;
+      transform: none;
+    }
+
+    .apropos-content .section-eyebrow {
+      display: block;
+      text-align: left;
+    }
+
+    .apropos-texte {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--texte-muted);
+      line-height: 1.8;
+      margin-top: 28px;
+      margin-bottom: 20px;
+    }
+
+    .apropos-valeurs {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 32px;
+      margin-bottom: 40px;
+    }
+
+    .apropos-valeurs li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--texte);
+    }
+
+    .apropos-valeurs li::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--or);
+      flex-shrink: 0;
+    }
+
+    /* =============================================
+       SECTION TÉMOIGNAGES
+    ============================================= */
+    #temoignages {
+      padding: 120px 40px;
+      background: var(--beige);
+      overflow: hidden;
+    }
+
+    .temoignages-container {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .temoignages-carousel {
+      display: flex;
+      gap: 24px;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      overflow: hidden;
+    }
+
+    .temoignage-card {
+      flex: 0 0 100%;
+      background: var(--blanc);
+      border-radius: 8px;
+      padding: 56px 48px;
+      position: relative;
+      box-shadow: 0 4px 24px rgba(44, 31, 20, 0.06);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .temoignage-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 48px rgba(44, 31, 20, 0.1);
+    }
+
+    .guillemet {
+      font-family: var(--font-titre);
+      font-size: 96px;
+      color: rgba(201, 169, 110, 0.3);
+      line-height: 0.6;
+      position: absolute;
+      top: 32px;
+      right: 48px;
+      font-style: italic;
+    }
+
+    .temoignage-texte {
+      font-family: var(--font-titre);
+      font-size: 22px;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--brun);
+      line-height: 1.6;
+      margin-bottom: 36px;
+      margin-left: 36px;
+      padding-left: 24px;
+      border-left: 3px solid var(--or);
+      opacity: 0.95;
+    }
+
+    .temoignage-etoiles {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 24px;
+      align-self: center;
+      position: relative;
+      left: 36px;
+    }
+
+    .etoile {
+      color: var(--or);
+      font-size: 16px;
+      text-shadow: 0 0 8px rgba(201, 169, 110, 0.3);
+    }
+
+    .temoignage-auteur {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-left: 36px;
+    }
+
+    .auteur-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--or), var(--taupe));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-titre);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--blanc);
+    }
+
+    .auteur-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .auteur-nom {
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--brun);
+      letter-spacing: -0.01em;
+    }
+
+    .auteur-detail {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--texte-muted);
+      margin-top: 2px;
+    }
+
+    .temoignage-border {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--or), var(--taupe), var(--or));
+      border-radius: 8px 8px 0 0;
+    }
+
+    .temoignages-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .temoignage-btn {
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(201, 169, 110, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: transparent;
+    }
+
+    .temoignage-btn:hover {
+      border-color: var(--or);
+      background: rgba(201, 169, 110, 0.1);
+      transform: scale(1.05);
+    }
+
+    .temoignage-btn svg {
+      width: 20px;
+      height: 20px;
+      color: var(--or);
+    }
+
+    .temoignages-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .temoignage-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(196, 181, 165, 0.4);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .temoignage-dot.active {
+      background: var(--or);
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* =============================================
+       SECTION CONTACT
+    ============================================= */
+    #contact {
+      padding: 120px 40px;
+      background: var(--beige);
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .contact-info .section-titre {
+      text-align: left;
+    }
+
+    .contact-info .section-titre::after {
+      left: 0;
+      transform: none;
+    }
+
+    .contact-info .section-eyebrow {
+      text-align: left;
+      display: block;
+    }
+
+    .contact-details {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .contact-item-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--blanc);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(201, 169, 110, 0.3);
+    }
+
+    .contact-item-icon svg {
+      width: 20px;
+      height: 20px;
+      color: var(--or);
+    }
+
+    .contact-item-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 4px;
+    }
+
+    .contact-item-value {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--brun);
+      line-height: 1.5;
+    }
+
+    .contact-map {
+      margin-top: 36px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(196, 181, 165, 0.4);
+    }
+
+    .contact-map iframe {
+      width: 100%;
+      height: 220px;
+      border: none;
+      display: block;
+    }
+
+    .contact-form {
+      background: var(--blanc);
+      border-radius: 4px;
+      padding: 48px 44px;
+      box-shadow: 0 4px 40px rgba(44, 31, 20, 0.06);
+    }
+
+    .form-titre {
+      font-family: var(--font-titre);
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--brun);
+      margin-bottom: 32px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--texte-muted);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      font-family: var(--font-corps);
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--brun);
+      background: var(--blanc);
+      border: 1px solid rgba(196, 181, 165, 0.6);
+      border-radius: 2px;
+      padding: 12px 16px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--or);
+      box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.12);
+    }
+
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C4B5A5' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-submit {
+      width: 100%;
+      font-family: var(--font-corps);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--brun);
+      color: var(--blanc);
+      border: none;
+      padding: 16px 32px;
+      border-radius: 2px;
+      cursor: pointer;
+      margin-top: 28px;
+      transition: background var(--transition), transform var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-submit::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--or);
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+    }
+
+    .form-submit:hover::before {
+      transform: translateX(0);
+    }
+
+    .form-submit span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-submit:hover {
+      transform: translateY(-1px);
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    #footer {
+      background: var(--brun);
+      padding: 80px 40px 40px;
+      position: relative;
+    }
+
+    #footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 40px;
+      right: 40px;
+      height: 1px;
+      background: rgba(201, 169, 110, 0.2);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 64px;
+    }
+
+    .footer-brand svg {
+      height: 52px;
+      width: auto;
+      margin-bottom: 20px;
+    }
+
+    .footer-brand-desc {
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(250, 250, 248, 0.55);
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(201, 169, 110, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color var(--transition), background var(--transition);
+      cursor: pointer;
+    }
+
+    .footer-social a:hover {
+      border-color: var(--or);
+      background: rgba(201, 169, 110, 0.1);
+    }
+
+    .footer-social svg {
+      width: 16px;
+      height: 16px;
+      color: rgba(250, 250, 248, 0.6);
+      transition: color var(--transition);
+    }
+
+    .footer-social a:hover svg {
+      color: var(--or);
+    }
+
+    .footer-col-titre {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(250, 250, 248, 0.55);
+      transition: color var(--transition);
+      cursor: pointer;
+    }
+
+    .footer-links a:hover {
+      color: var(--or);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 32px;
+      border-top: 1px solid rgba(250, 250, 248, 0.08);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      font-weight: 300;
+      color: rgba(250, 250, 248, 0.35);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-legal a {
+      font-size: 12px;
+      font-weight: 300;
+      color: rgba(250, 250, 248, 0.35);
+      transition: color var(--transition);
+      cursor: pointer;
+    }
+
+    .footer-legal a:hover {
+      color: var(--or);
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 1024px) {
+      .teintes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      .inspi-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .inspi-card:first-child {
+        grid-row: 1;
+        grid-column: 1 / -1;
+        aspect-ratio: 16/7;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --nav-height: 64px;
+      }
+
+      body {
+        cursor: auto;
+      }
+
+      .cursor, .cursor-ring {
+        display: none;
+      }
+
+      #navbar {
+        padding: 0 20px;
+      }
+
+      .nav-links, .nav-cta {
+        display: none;
+      }
+
+      .nav-burger {
+        display: flex;
+      }
+
+      .mobile-menu {
+        display: flex;
+      }
+
+      #hero {
+        min-height: 100svh;
+      }
+
+      #teintes, #inspirations, #services, #apropos, #temoignages, #contact {
+        padding: 80px 20px;
+      }
+
+      #chiffres {
+        padding: 72px 20px;
+      }
+
+      .section-header {
+        margin-bottom: 44px;
+      }
+
+      .teintes-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .inspi-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .inspi-card:first-child {
+        grid-column: 1;
+        grid-row: 1;
+        aspect-ratio: 4/3;
+      }
+
+      .inspi-card:not(:first-child) {
+        aspect-ratio: 4/3;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .chiffres-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+      }
+
+      .chiffre-sep {
+        display: none;
+      }
+
+      .apropos-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .apropos-image-frame {
+        display: none;
+      }
+
+      .apropos-badge {
+        bottom: 16px;
+        right: 16px;
+      }
+
+      .temoignages-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-form {
+        padding: 32px 24px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+
+      #footer {
+        padding: 60px 20px 32px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .teintes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-ctas {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn-primary, .btn-outline {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CURSEUR PERSONNALISÉ -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="mobile-close" id="mobile-close" aria-label="Fermer le menu">
+      <span></span><span></span>
+    </button>
+    <a href="#accueil" onclick="closeMobileMenu()">Accueil</a>
+    <a href="#teintes" onclick="closeMobileMenu()">Nos Teintes</a>
+    <a href="#inspirations" onclick="closeMobileMenu()">Inspirations</a>
+    <a href="#services" onclick="closeMobileMenu()">Services</a>
+    <a href="#apropos" onclick="closeMobileMenu()">À propos</a>
+    <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a class="nav-logo" href="#accueil" aria-label="Futur Intérieur Design">
+      <!-- Logo FD compact navbar -->
+      <svg viewBox="0 0 180 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- FD monogram -->
+        <g class="logo-fd-nav">
+          <!-- F -->
+          <line x1="12" y1="10" x2="12" y2="42" stroke="#C9A96E" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="12" y1="10" x2="30" y2="10" stroke="#C9A96E" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="12" y1="26" x2="25" y2="26" stroke="#C9A96E" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- D -->
+          <line x1="38" y1="10" x2="38" y2="42" stroke="#C9A96E" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M38 10 Q56 10 56 26 Q56 42 38 42" stroke="#C9A96E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- Séparateur vertical élégant -->
+        <line x1="70" y1="12" x2="70" y2="40" stroke="#C4B5A5" stroke-width="0.8" opacity="0.5"/>
+        <!-- Nom de marque -->
+        <text x="82" y="22" font-family="Cormorant Garamond, serif" font-size="12" font-weight="400" fill="#2C1F14" letter-spacing="2" class="nav-text-main">FUTUR</text>
+        <text x="82" y="36" font-family="Cormorant Garamond, serif" font-size="10" font-weight="300" fill="#C4B5A5" letter-spacing="3" class="nav-text-sub">INTÉRIEUR DESIGN</text>
+      </svg>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#teintes">Nos Teintes</a></li>
+      <li><a href="#inspirations">Inspirations</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#contact" class="nav-cta">Prendre rendez-vous</a></li>
+    </ul>
+
+    <button class="nav-burger" id="nav-burger" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="accueil">
+    <div id="hero">
+      <div class="hero-bg" id="hero-parallax"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <div class="hero-logo">
+          <!-- Logo FD grand — version hero -->
+          <svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Cercle de fond subtil -->
+            <circle cx="110" cy="55" r="52" stroke="rgba(201,169,110,0.15)" stroke-width="1"/>
+            <circle cx="110" cy="55" r="44" stroke="rgba(201,169,110,0.08)" stroke-width="0.5"/>
+            <!-- F -->
+            <line x1="70" y1="22" x2="70" y2="88" stroke="#C9A96E" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="70" y1="22" x2="100" y2="22" stroke="#C9A96E" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="70" y1="55" x2="92" y2="55" stroke="#C9A96E" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- D -->
+            <line x1="112" y1="22" x2="112" y2="88" stroke="#FAFAF8" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M112 22 Q148 22 148 55 Q148 88 112 88" stroke="#FAFAF8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <!-- Ligne décorative or sous le FD -->
+            <line x1="80" y1="102" x2="140" y2="102" stroke="#C9A96E" stroke-width="0.8" opacity="0.6"/>
+            <!-- Nom -->
+            <text x="110" y="120" font-family="Cormorant Garamond, serif" font-size="11" font-weight="300" fill="rgba(250,250,248,0.75)" letter-spacing="5" text-anchor="middle">FUTUR INTÉRIEUR DESIGN</text>
+          </svg>
+        </div>
+
+        <h1 class="hero-titre">
+          L'art de la couleur,<br><em>sublimé</em>
+        </h1>
+        <p class="hero-sous-titre">
+          Conseil en teintes, peintures premium et design d'intérieur<br>
+          pour des espaces qui vous ressemblent — en Suisse romande
+        </p>
+        <div class="hero-ctas">
+          <a href="#teintes" class="btn-primary">Découvrir nos teintes</a>
+          <a href="#contact" class="btn-outline">Prendre rendez-vous</a>
+        </div>
+      </div>
+
+      <div class="hero-scroll">
+        <span>Découvrir</span>
+        <div class="scroll-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NOS TEINTES ===== -->
+  <section id="teintes">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Collections exclusives</span>
+      <h2 class="section-titre">Nos Teintes & Collections</h2>
+      <p class="section-sous-titre">Des gammes de peintures soigneusement sélectionnées pour sublimer chaque espace, chaque surface, chaque intention.</p>
+    </div>
+
+    <div class="teintes-grid">
+      <div class="teinte-card reveal reveal-delay-1">
+        <img src="images/produit-pots.png" alt="Pots de peinture premium ouverts avec teintes raffinées" loading="lazy">
+        <div class="teinte-card-overlay">
+          <span class="teinte-badge">Exclusivité</span>
+          <h3 class="teinte-nom">Nuances Neutres</h3>
+          <p class="teinte-desc">Finition mate veloutée · tons chauds & froids</p>
+        </div>
+        <div class="teinte-card-border"></div>
+      </div>
+
+      <div class="teinte-card reveal reveal-delay-2">
+        <img src="images/produit-nuancier.jpeg" alt="Nuancier de couleurs premium façon showroom haut de gamme" loading="lazy">
+        <div class="teinte-card-overlay">
+          <span class="teinte-badge">Coup de cœur</span>
+          <h3 class="teinte-nom">Collection Showroom</h3>
+          <p class="teinte-desc">+500 références · éditions limitées</p>
+        </div>
+        <div class="teinte-card-border"></div>
+      </div>
+
+      <div class="teinte-card reveal reveal-delay-3">
+        <img src="images/produit-echantillons.jpeg" alt="Échantillons de teintes sur fond neutre élégant" loading="lazy">
+        <div class="teinte-card-overlay">
+          <h3 class="teinte-nom">Palettes Sur Mesure</h3>
+          <p class="teinte-desc">Créées pour votre espace · personnalisées</p>
+        </div>
+        <div class="teinte-card-border"></div>
+      </div>
+
+      <div class="teinte-card reveal reveal-delay-1">
+        <img src="images/produit-outils.jpeg" alt="Pinceaux et outils de peinture professionnels" loading="lazy">
+        <div class="teinte-card-overlay">
+          <h3 class="teinte-nom">Outils Premium</h3>
+          <p class="teinte-desc">Accessoires professionnels · résultats parfaits</p>
+        </div>
+        <div class="teinte-card-border"></div>
+      </div>
+
+      <div class="teinte-card reveal reveal-delay-2" style="grid-column: span 2;">
+        <img src="images/inspi-minimaliste.jpeg" alt="Intérieur design avec murs de couleur raffinée" loading="lazy" style="aspect-ratio:unset; height:100%;">
+        <div class="teinte-card-overlay">
+          <span class="teinte-badge">Tendance 2025</span>
+          <h3 class="teinte-nom">Finitions Satinées &amp; Mate</h3>
+          <p class="teinte-desc">Pour chaque surface, la finition qui révèle tout son potentiel</p>
+        </div>
+        <div class="teinte-card-border"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INSPIRATIONS ===== -->
+  <section id="inspirations">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Univers & ambiances</span>
+      <h2 class="section-titre">Inspirations</h2>
+      <p class="section-sous-titre">Laissez-vous guider par nos sélections d'ambiances pour trouver l'identité visuelle de votre intérieur.</p>
+    </div>
+
+    <div class="inspi-grid" style="max-width:1200px; margin:0 auto;">
+      <div class="inspi-card reveal reveal-delay-1">
+        <img src="images/inspi-chaleureux.jpeg" alt="Intérieur chaleureux méditerranéen aux teintes terracotta" loading="lazy">
+        <div class="inspi-label">
+          <p class="inspi-label-cat">Ambiance</p>
+          <p class="inspi-label-nom">Chaleureux Méditerranéen</p>
+        </div>
+      </div>
+
+      <div class="inspi-card reveal reveal-delay-2">
+        <img src="images/inspi-minimaliste.jpeg" alt="Intérieur minimaliste scandinave blanc et bois clair" loading="lazy">
+        <div class="inspi-label">
+          <p class="inspi-label-cat">Ambiance</p>
+          <p class="inspi-label-nom">Minimaliste Scandinave</p>
+        </div>
+      </div>
+
+      <div class="inspi-card reveal reveal-delay-3">
+        <img src="images/inspi-contemporain.png" alt="Chambre contemporaine mur vert forêt élégant" loading="lazy">
+        <div class="inspi-label">
+          <p class="inspi-label-cat">Ambiance</p>
+          <p class="inspi-label-nom">Contemporain Raffiné</p>
+        </div>
+      </div>
+
+      <div class="inspi-card reveal reveal-delay-2">
+        <img src="images/inspi-naturel.jpeg" alt="Cuisine naturelle aux teintes sauge et bois chaud" loading="lazy">
+        <div class="inspi-label">
+          <p class="inspi-label-cat">Ambiance</p>
+          <p class="inspi-label-nom">Naturel &amp; Organique</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Notre expertise</span>
+      <h2 class="section-titre">Nos Services</h2>
+      <p class="section-sous-titre">Un accompagnement sur mesure, de la première teinte jusqu'au résultat final.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="24" cy="18" r="10"/>
+          <path d="M8 42c0-8.837 7.163-16 16-16s16 7.163 16 16"/>
+          <path d="M34 10l4 4"/>
+        </svg>
+        <h3 class="service-titre">Conseil personnalisé</h3>
+        <p class="service-desc">Rendez-vous physique ou en visioconférence pour analyser votre espace, votre lumière et vos envies. Une palette conçue rien que pour vous.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="12" width="32" height="28" rx="2"/>
+          <path d="M16 12V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/>
+          <circle cx="24" cy="26" r="5"/>
+          <path d="M24 21v-3M24 31v3M19 26h-3M31 26h-3"/>
+        </svg>
+        <h3 class="service-titre">Peintures &amp; Teintes Premium</h3>
+        <p class="service-desc">Revente exclusive de marques haut de gamme sélectionnées pour leur qualité, leur tenue et la richesse de leurs gammes chromatiques.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="6" width="15" height="15" rx="2" fill="currentColor" opacity="0.15"/>
+          <rect x="27" y="6" width="15" height="15" rx="2"/>
+          <rect x="6" y="27" width="15" height="15" rx="2"/>
+          <rect x="27" y="27" width="15" height="15" rx="2" fill="currentColor" opacity="0.15"/>
+          <path d="M14 20v8M34 20v8M20 14h8M20 34h8"/>
+        </svg>
+        <h3 class="service-titre">Palettes Sur Mesure</h3>
+        <p class="service-desc">Création de palettes couleurs personnalisées pour vos projets résidentiels ou professionnels. Cohérence, harmonie et originalité garanties.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-4">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 36L6 42l6-1 25-25-5-5L10 36z"/>
+          <path d="M31 11l5 5"/>
+          <path d="M14 32l-4 1 1-4"/>
+          <circle cx="38" cy="10" r="4"/>
+        </svg>
+        <h3 class="service-titre">Accompagnement A à Z</h3>
+        <p class="service-desc">Du choix des teintes jusqu'à la supervision des travaux, nous sommes à vos côtés pour que chaque décision soit la bonne.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHIFFRES ===== -->
+  <section id="chiffres">
+    <div class="chiffres-grid">
+      <div class="chiffre-item reveal reveal-delay-1">
+        <span class="chiffre-number" data-count="500" data-suffix="+">0+</span>
+        <span class="chiffre-label">Teintes disponibles</span>
+      </div>
+      <div class="chiffre-sep"></div>
+      <div class="chiffre-item reveal reveal-delay-2">
+        <span class="chiffre-number" data-count="8" data-suffix=" ans">0 ans</span>
+        <span class="chiffre-label">D'expertise couleur</span>
+      </div>
+      <div class="chiffre-sep"></div>
+      <div class="chiffre-item reveal reveal-delay-3">
+        <span class="chiffre-number" data-count="300" data-suffix="+">0+</span>
+        <span class="chiffre-label">Projets réalisés</span>
+      </div>
+      <div class="chiffre-sep"></div>
+      <div class="chiffre-item reveal reveal-delay-4">
+        <span class="chiffre-number" data-count="98" data-suffix="%">0%</span>
+        <span class="chiffre-label">Clients satisfaits</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== À PROPOS ===== -->
+  <section id="apropos">
+    <div class="apropos-inner">
+      <div class="apropos-image reveal">
+        <img src="images/apropos-conseillere.jpeg" alt="Conseillère en design couleur présentant des nuanciers à un client" loading="lazy">
+        <div class="apropos-image-frame"></div>
+        <div class="apropos-badge">
+          <span class="apropos-badge-num">8</span>
+          <span class="apropos-badge-label">Années<br>d'expertise</span>
+        </div>
+      </div>
+
+      <div class="apropos-content reveal reveal-delay-2">
+        <span class="section-eyebrow">Notre histoire</span>
+        <h2 class="section-titre">La passion de la couleur, au service de votre intérieur</h2>
+        <p class="apropos-texte">
+          Futur Intérieur Design est née d'une conviction profonde : la couleur transforme les espaces et ceux qui les habitent. Fondée en Suisse romande, notre maison accompagne particuliers, architectes d'intérieur et professionnels du bâtiment dans leur quête d'identité visuelle et d'harmonie chromatique.
+        </p>
+        <p class="apropos-texte" style="margin-top:0;">
+          Nous sélectionnons des peintures et teintes premium parmi les meilleures maisons mondiales — pour garantir à chaque projet une qualité d'exécution irréprochable et une profondeur de teinte incomparable.
+        </p>
+        <ul class="apropos-valeurs">
+          <li>Conseil humain, écoute active et regard expert</li>
+          <li>Sélection rigoureuse des peintures premium</li>
+          <li>Accompagnement personnalisé de A à Z</li>
+          <li>Exclusivité et raffinement à chaque projet</li>
+        </ul>
+        <a href="#contact" class="btn-primary">Prendre rendez-vous</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TÉMOIGNAGES ===== -->
+  <section id="temoignages">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Ce qu'ils en disent</span>
+      <h2 class="section-titre">Ils nous font confiance</h2>
+      <p class="section-sous-titre">Découvrez les retours de nos clients satisfaits en Suisse romande</p>
+    </div>
+
+    <div class="temoignages-container">
+      <div class="temoignages-carousel" id="temoignages-carousel">
+        <div class="temoignage-card">
+          <div class="temoignage-border"></div>
+          <div class="guillemet">"</div>
+          <p class="temoignage-texte">Un accompagnement d'une rare qualité. J'avais du mal à me décider entre plusieurs teintes — en une heure de consultation, tout était clair. Le résultat dans mon salon est absolument magnifique.</p>
+          <div class="temoignage-etoiles">
+            <span class="etoile">★</span><span class="etoile">★</span><span class="etoile">★</span><span class="etoile">★</span><span class="etoile">★</span>
+          </div>
+          <div class="temoignage-auteur">
+            <div class="auteur-avatar">IR</div>
+            <div class="auteur-info">
+              <span class="auteur-nom">Isabelle Rochat</span>
+              <span class="auteur-detail">Particulière · Lausanne</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="temoignage-card">
+          <div class="temoignage-border"></div>
+          <div class="guillemet">"</div>
+          <p class="temoignage-texte">En tant qu'architecte d'intérieur, je travaille régulièrement avec Futur Intérieur Design pour mes clients haut de gamme. La sélection est pointue, le service irréprochable. Une adresse de confiance.</p>
+          <div class="temoignage-etoiles">
+            <span class="etoile">★</span><span class="etoile">★</span><span class="etoile">★</span><span class="etoile">★</span><span class="etoile">★</span>
+          </div>
+          <div class="temoignage-auteur">
+            <div class="auteur-avatar">M-D</div>
+            <div class="auteur-info">
+              <span class="auteur-nom">Marc-Antoine Dubois</span>
+              <span class="auteur-detail">Architecte d'intérieur · Genève</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="temoignage-card">
+          <div class="temoignage-border"></div>
+          <div class="guillemet">"</div>
+          <p class="temoignage-texte">La palette sur mesure créée pour notre appartement de Montreux est sublime. Chaque pièce a sa propre âme tout en gardant une cohérence parfaite. Je recommande vivement !</p>
+          <div class="temoignage-etoiles">
+            <span class="etoile">★</span><span class="etoile">★</span><span class="etoile">★</span><span class="etoile">★</span><span class="etoile">★</span>
+          </div>
+          <div class="temoignage-auteur">
+            <div class="auteur-avatar">NV</div>
+            <div class="auteur-info">
+              <span class="auteur-nom">Nathalie &amp; Pierre Vogt</span>
+              <span class="auteur-detail">Particuliers · Montreux</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="temoignages-nav">
+        <button class="temoignage-btn" id="prevTemoignage" aria-label="Avis précédent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="temoignages-dots" id="temoignages-dots">
+          <span class="temoignage-dot active"></span>
+          <span class="temoignage-dot"></span>
+          <span class="temoignage-dot"></span>
+        </div>
+        <button class="temoignage-btn" id="nextTemoignage" aria-label="Avis suivant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-info reveal">
+        <span class="section-eyebrow">Parlons de votre projet</span>
+        <h2 class="section-titre">Contactez-nous</h2>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M12 2C8.13 2 5.13 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                <circle cx="12" cy="9" r="2.5"/>
+              </svg>
+            </div>
+            <div>
+              <p class="contact-item-label">Adresse</p>
+              <p class="contact-item-value">Rue de Bourg 14<br>1003 Lausanne, Suisse</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="contact-item-label">Téléphone</p>
+              <p class="contact-item-value">+41 21 000 00 00</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div>
+              <p class="contact-item-label">Email</p>
+              <p class="contact-item-value">contact@futur-interieur.ch</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12,6 12,12 16,14"/>
+              </svg>
+            </div>
+            <div>
+              <p class="contact-item-label">Horaires</p>
+              <p class="contact-item-value">Lun–Ven : 9h–18h<br>Sam : 10h–16h (sur RDV)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-map">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2744.5!2d6.632!3d46.521!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478c2e3b89a5a555%3A0x0!2sRue%20de%20Bourg%2014%2C%201003%20Lausanne!5e0!3m2!1sfr!2sch!4v1"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Localisation Futur Intérieur Design à Lausanne">
+          </iframe>
+        </div>
+      </div>
+
+      <div class="contact-form reveal reveal-delay-2">
+        <h3 class="form-titre">Demande de rendez-vous</h3>
+        <form onsubmit="handleFormSubmit(event)">
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="nom">Nom</label>
+              <input class="form-input" type="text" id="nom" name="nom" placeholder="Votre nom" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="prenom">Prénom</label>
+              <input class="form-input" type="text" id="prenom" name="prenom" placeholder="Votre prénom" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="email">Email</label>
+              <input class="form-input" type="email" id="email" name="email" placeholder="votre@email.com" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="telephone">Téléphone</label>
+              <input class="form-input" type="tel" id="telephone" name="telephone" placeholder="+41 XX XXX XX XX">
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="projet">Type de projet</label>
+              <select class="form-select" id="projet" name="projet">
+                <option value="" disabled selected>Sélectionner votre projet</option>
+                <option value="conseil">Conseil personnalisé en couleurs</option>
+                <option value="achat">Achat de peintures premium</option>
+                <option value="palette">Création de palette sur mesure</option>
+                <option value="accompagnement">Accompagnement projet complet</option>
+                <option value="professionnel">Projet professionnel / architectural</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="message">Décrivez votre projet</label>
+              <textarea class="form-textarea" id="message" name="message" placeholder="Surface approximative, style souhaité, délais, questions..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="form-submit">
+            <span>Envoyer ma demande</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <!-- Logo footer version blanche/or -->
+          <svg viewBox="0 0 180 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="12" y1="10" x2="12" y2="42" stroke="#C9A96E" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="12" y1="10" x2="30" y2="10" stroke="#C9A96E" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="12" y1="26" x2="25" y2="26" stroke="#C9A96E" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="38" y1="10" x2="38" y2="42" stroke="#C9A96E" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M38 10 Q56 10 56 26 Q56 42 38 42" stroke="#C9A96E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <line x1="70" y1="12" x2="70" y2="40" stroke="rgba(201,169,110,0.3)" stroke-width="0.8"/>
+            <text x="82" y="22" font-family="Cormorant Garamond, serif" font-size="12" font-weight="400" fill="rgba(250,250,248,0.85)" letter-spacing="2">FUTUR</text>
+            <text x="82" y="36" font-family="Cormorant Garamond, serif" font-size="10" font-weight="300" fill="rgba(196,181,165,0.7)" letter-spacing="3">INTÉRIEUR DESIGN</text>
+          </svg>
+          <p class="footer-brand-desc">
+            Expert en conseil couleur et peintures premium en Suisse romande. Nous sublimez vos espaces intérieurs avec des teintes d'exception.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="Pinterest">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.428 1.808-2.428.853 0 1.267.641 1.267 1.408 0 .858-.546 2.142-.828 3.33-.236.995.499 1.806 1.477 1.806 1.772 0 3.137-1.868 3.137-4.568 0-2.39-1.718-4.061-4.171-4.061-2.84 0-4.508 2.131-4.508 4.334 0 .858.33 1.776.742 2.279a.3.3 0 0 1 .069.284c-.076.312-.243.995-.276 1.134-.044.183-.146.221-.337.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p class="footer-col-titre">Navigation</p>
+          <ul class="footer-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#teintes">Nos Teintes</a></li>
+            <li><a href="#inspirations">Inspirations</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#apropos">À propos</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-titre">Services</p>
+          <ul class="footer-links">
+            <li><a href="#services">Conseil couleur</a></li>
+            <li><a href="#services">Peintures premium</a></li>
+            <li><a href="#services">Palettes sur mesure</a></li>
+            <li><a href="#services">Accompagnement projet</a></li>
+            <li><a href="#contact">Rendez-vous</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-titre">Contact</p>
+          <ul class="footer-links">
+            <li><a href="tel:+41210000000">+41 21 000 00 00</a></li>
+            <li><a href="mailto:contact@futur-interieur.ch">contact@futur-interieur.ch</a></li>
+            <li><a href="#contact">Rue de Bourg 14<br>1003 Lausanne</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Futur Intérieur Design · Tous droits réservés</p>
+        <div class="footer-legal">
+          <a href="#">Mentions légales</a>
+          <a href="#">Politique de confidentialité</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =============================================
+         CURSEUR PERSONNALISÉ
+      ============================================= */
+      var cursor = document.getElementById('cursor');
+      var cursorRing = document.getElementById('cursor-ring');
+      var mouseX = 0, mouseY = 0;
+      var ringX = 0, ringY = 0;
+
+      if (cursor && cursorRing) {
+        document.addEventListener('mousemove', function (e) {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          cursor.style.left = mouseX + 'px';
+          cursor.style.top = mouseY + 'px';
+        });
+
+        function animateRing() {
+          if (ringX === 0 || ringY === 0) {
+            ringX = mouseX;
+            ringY = mouseY;
+          }
+          ringX += (mouseX - ringX) * 0.12;
+          ringY += (mouseY - ringY) * 0.12;
+          cursorRing.style.left = ringX + 'px';
+          cursorRing.style.top = ringY + 'px';
+          requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        document.querySelectorAll('a, button, .teinte-card, .service-card, .inspi-card, .temoignage-card').forEach(function (el) {
+          el.addEventListener('mouseenter', function () {
+            cursor.classList.add('expanded');
+            cursorRing.classList.add('expanded');
+          });
+          el.addEventListener('mouseleave', function () {
+            cursor.classList.remove('expanded');
+            cursorRing.classList.remove('expanded');
+          });
+        });
+      }
+
+      /* =============================================
+         NAVBAR SCROLL
+      ============================================= */
+      var navbar = document.getElementById('navbar');
+      var scrollThreshold = 60;
+
+      function updateNavbar() {
+        if (window.scrollY > scrollThreshold) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      }
+
+      window.addEventListener('scroll', updateNavbar, { passive: true });
+      updateNavbar();
+
+      /* =============================================
+         MENU MOBILE
+      ============================================= */
+      var navBurger = document.getElementById('nav-burger');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var mobileClose = document.getElementById('mobile-close');
+
+      if (navBurger && mobileMenu) {
+        navBurger.addEventListener('click', function () {
+          mobileMenu.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        });
+
+        mobileClose.addEventListener('click', function () {
+          closeMobileMenu();
+        });
+      }
+
+      /* =============================================
+         PARALLAX HERO
+      ============================================= */
+      var heroBg = document.getElementById('hero-parallax');
+      var ticking = false;
+
+      function updateParallax() {
+        var scrolled = window.scrollY;
+        if (heroBg && scrolled < window.innerHeight) {
+          heroBg.style.transform = 'translateY(' + (scrolled * 0.35) + 'px) scale(1.05)';
+        }
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      /* =============================================
+         SCROLL REVEAL
+      ============================================= */
+      var revealEls = document.querySelectorAll('.reveal');
+      var sectionTitres = document.querySelectorAll('.section-titre');
+
+      var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealEls.forEach(function (el) {
+        revealObserver.observe(el);
+      });
+
+      var titleObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animated');
+            titleObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      sectionTitres.forEach(function (el) {
+        titleObserver.observe(el);
+      });
+
+      /* =============================================
+         COMPTEURS ANIMÉS
+      ============================================= */
+      var counters = document.querySelectorAll('[data-count]');
+      var countersStarted = false;
+
+      var counterObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && !countersStarted) {
+            countersStarted = true;
+            counters.forEach(function (counter) {
+              var target = parseInt(counter.getAttribute('data-count'));
+              var suffix = counter.getAttribute('data-suffix') || '';
+              var duration = 2000;
+              var startTime = null;
+
+              function animate(timestamp) {
+                if (!startTime) startTime = timestamp;
+                var progress = Math.min((timestamp - startTime) / duration, 1);
+                var ease = 1 - Math.pow(1 - progress, 3);
+                var current = Math.floor(ease * target);
+                counter.textContent = current + suffix;
+                if (progress < 1) {
+                  requestAnimationFrame(animate);
+                } else {
+                  counter.textContent = target + suffix;
+                }
+              }
+              requestAnimationFrame(animate);
+            });
+            counterObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.5 });
+
+      var chiffresSection = document.getElementById('chiffres');
+      if (chiffresSection) counterObserver.observe(chiffresSection);
+
+      /* =============================================
+         FORMULAIRE
+      ============================================= */
+      window.handleFormSubmit = function (e) {
+        e.preventDefault();
+        var btn = e.target.querySelector('.form-submit');
+        var span = btn.querySelector('span');
+        btn.disabled = true;
+        span.textContent = 'Envoi en cours...';
+        setTimeout(function () {
+          span.textContent = 'Message envoyé — Merci !';
+          btn.style.background = '#2C1F14';
+          setTimeout(function () {
+            span.textContent = 'Envoyer ma demande';
+            btn.disabled = false;
+            btn.style.background = '';
+            e.target.reset();
+          }, 3000);
+        }, 1200);
+      };
+
+      /* =============================================
+         MOBILE MENU HELPER
+      ============================================= */
+      window.closeMobileMenu = function () {
+        if (mobileMenu) {
+          mobileMenu.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+      };
+
+      /* =============================================
+         TEMOIGNAGES CAROUSEL
+      ============================================= */
+      var carousel = document.getElementById('temoignages-carousel');
+      var prevBtn = document.getElementById('prevTemoignage');
+      var nextBtn = document.getElementById('nextTemoignage');
+      var dots = document.querySelectorAll('.temoignage-dot');
+      var cards = document.querySelectorAll('.temoignage-card');
+      var currentIndex = 0;
+      var totalCards = cards.length;
+      var autoSlide;
+
+      function updateCarousel() {
+        var percentage = -(currentIndex * 100);
+        carousel.style.transform = 'translateX(' + percentage + '%)';
+        dots.forEach(function(dot, i) {
+          dot.classList.toggle('active', i === currentIndex);
+        });
+      }
+
+      function nextSlide() {
+        currentIndex = (currentIndex + 1) % totalCards;
+        updateCarousel();
+        resetAutoSlide();
+      }
+
+      function prevSlide() {
+        currentIndex = (currentIndex - 1 + totalCards) % totalCards;
+        updateCarousel();
+        resetAutoSlide();
+      }
+
+      function resetAutoSlide() {
+        clearInterval(autoSlide);
+        autoSlide = setInterval(nextSlide, 6000);
+      }
+
+      if (prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', function() {
+          prevSlide();
+        });
+
+        nextBtn.addEventListener('click', function() {
+          nextSlide();
+        });
+
+        dots.forEach(function(dot, i) {
+          dot.addEventListener('click', function() {
+            currentIndex = i;
+            updateCarousel();
+            resetAutoSlide();
+          });
+        });
+
+        // Auto-slide
+        resetAutoSlide();
+
+        // Pause on hover
+        var carouselContainer = document.getElementById('temoignages');
+        if (carouselContainer) {
+          carouselContainer.addEventListener('mouseenter', function() {
+            clearInterval(autoSlide);
+          });
+          carouselContainer.addEventListener('mouseleave', function() {
+            resetAutoSlide();
+          });
+        }
+      }
+
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "name": "futur-interieur-design",
+  "buildCommand": "echo 'No build needed'",
+  "outputDirectory": ".",
+  "devCommand": "npx serve .",
+  "installCommand": "",
+  "framework": null,
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/$1",
+      "status": 200
+    }
+  ]
+}
